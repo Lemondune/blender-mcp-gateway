@@ -2,125 +2,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Blender MCP Gateway connects AI assistants to Blender through Model Context Protocol.">
-  <title>Blender MCP Gateway</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101114;
-      color: #f5f5f5;
-      line-height: 1.7;
-    }
-    header {
-      padding: 75px 20px;
-      text-align: center;
-      background: linear-gradient(135deg, #172d48, #17151f);
-    }
-    h1 { font-size: 42px; margin-bottom: 12px; }
-    header p { color: #c4c9d2; }
-    .tag {
-      color: #83c5ff;
-      font-size: 13px;
-      letter-spacing: 2px;
-    }
-    main { max-width: 850px; margin: auto; padding: 45px 22px; }
-    section { margin-bottom: 42px; }
-    h2 { color: #83c5ff; }
-    .feature {
-      background: #1c1e24;
-      padding: 20px;
-      border-radius: 12px;
-      margin: 12px 0;
-      border: 1px solid #30333b;
-    }
-    a { color: #83c5ff; }
-    footer {
-      text-align: center;
-      padding: 28px;
-      color: #999;
-      border-top: 1px solid #30333b;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Blender MCP Gateway connects AI assistants to Blender through Model Context Protocol and Streamable HTTP.">
+<title>Blender MCP Gateway | AI × 3D</title>
+<style>
+:root {
+  --bg:#090b12;
+  --panel:#111522;
+  --line:#252c3b;
+  --text:#f4f6ff;
+  --muted:#9aa4b8;
+  --blue:#65a9ff;
+  --purple:#a78bfa;
+  --cyan:#62e4db;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,90%);margin:auto}
+nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid #ffffff12;
+}
+.logo{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:27px;color:var(--muted);font-size:13px}
+.navlinks a:hover{color:white}
+.hero{
+  position:relative;overflow:hidden;
+  padding:110px 0 100px;
+  background:radial-gradient(ellipse at 75% 30%,#283b6a55,transparent 48%);
+}
+.eyebrow{
+  display:inline-block;padding:7px 13px;
+  border:1px solid #65a9ff55;border-radius:30px;
+  color:var(--cyan);font-size:11px;
+  letter-spacing:1.5px;font-weight:700;
+}
+h1{
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.08;letter-spacing:-3px;
+  margin:25px 0;
+}
+.gradient{
+  background:linear-gradient(100deg,var(--blue),var(--purple),var(--cyan));
+  color:transparent;background-clip:text;
+}
+.hero p{max-width:650px;color:var(--muted);font-size:17px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn{
+  padding:12px 20px;border-radius:9px;
+  font-size:13px;font-weight:700;
+  border:1px solid var(--line);
+  transition:.2s;
+}
+.btn.primary{background:linear-gradient(100deg,#3989ed,#8066e8);border:0}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.section{padding:82px 0}
+.section-label{
+  color:var(--cyan);font-size:11px;
+  font-weight:800;letter-spacing:2px;
+}
+h2{font-size:clamp(28px,4vw,40px);margin:12px 0}
+.subtitle{color:var(--muted);max-width:650px}
+.architecture{
+  margin-top:38px;padding:30px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(145deg,#141b2b,#0e111b);
+}
+.architecture-flow{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;flex-wrap:wrap;
+}
+.node{
+  min-width:155px;text-align:center;
+  padding:20px 15px;border:1px solid #65a9ff55;
+  background:#18253a;border-radius:12px;
+}
+.node strong{display:block;font-size:14px}
+.node small{color:var(--muted);font-size:11px}
+.arrow{color:var(--cyan);font-size:22px}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:17px;margin-top:35px;
+}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  padding:25px;border-radius:14px;
+  transition:.25s;
+}
+.card:hover{border-color:#65a9ff88;transform:translateY(-3px)}
+.card .icon{font-size:26px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px}
+.tech{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:25px
+}
+.tech span{
+  padding:9px 14px;border-radius:8px;
+  background:#151c2b;border:1px solid var(--line);
+  color:#c5d2e8;font-size:12px;
+}
+.cta{
+  padding:42px;border:1px solid #65a9ff55;
+  border-radius:18px;
+  background:radial-gradient(ellipse at top right,#263d6c77,transparent 70%),#111522;
+}
+footer{
+  padding:30px 0;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12px;
+}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:650px){
+  .navlinks{gap:12px;font-size:11px}
+  .hero{padding:75px 0}
+  .grid{grid-template-columns:1fr}
+  .architecture{padding:18px}
+  .architecture-flow{flex-direction:column}
+  .arrow{transform:rotate(90deg)}
+  .cta{padding:25px}
+  h1{letter-spacing:-2px}
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="tag">AI × 3D CREATION</div>
-    <h1>Blender MCP Gateway</h1>
-    <p>Connect AI assistants to Blender through Model Context Protocol.</p>
-    <p>Independent Developer Project</p>
-  </header>
 
-  <main>
-    <section>
-      <h2>About the Project</h2>
-      <p>
-        Blender MCP Gateway is an independent developer project
-        that connects AI assistants to Blender using the
-        Model Context Protocol (MCP).
-      </p>
-      <p>
-        It provides a centralized MCP server using Streamable HTTP,
-        allowing compatible AI clients to interact with Blender
-        through natural language.
-      </p>
-    </section>
+<nav class="container">
+  <a class="logo" href="#">BLENDER<span>MCP</span></a>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#features">Features</a>
+    <a href="#technology">Technology</a>
+  </div>
+</nav>
 
-    <section>
-      <h2>Key Capabilities</h2>
-      <div class="feature">
-        <h3>AI Integration</h3>
-        Connect multiple compatible AI assistants through MCP.
+<header class="hero">
+  <div class="container">
+    <span class="eyebrow">INDEPENDENT AI × 3D PROJECT</span>
+    <h1>Bring AI into<br><span class="gradient">Blender.</span></h1>
+    <p>
+      Blender MCP Gateway connects AI assistants to Blender
+      through the Model Context Protocol, enabling natural-language
+      interaction with 3D scenes and creative workflows.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#architecture">Explore Architecture ↗</a>
+      <a class="btn" href="https://github.com/Lemondune/blender-mcp-gateway" target="_blank" rel="noopener">View GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-label">01 / ABOUT</div>
+    <h2>Making 3D creation accessible to AI.</h2>
+    <p class="subtitle">
+      Blender MCP Gateway is an independent developer project
+      exploring how AI assistants can interact with Blender
+      through a shared Model Context Protocol interface.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="architecture">
+  <div class="container">
+    <div class="section-label">02 / ARCHITECTURE</div>
+    <h2>How it connects</h2>
+    <p class="subtitle">
+      A modular architecture connecting compatible AI clients
+      to Blender through MCP Streamable HTTP.
+    </p>
+    <div class="architecture">
+      <div class="architecture-flow">
+        <div class="node">
+          <strong>AI Assistants</strong>
+          <small>Compatible AI clients</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <strong>MCP Gateway</strong>
+          <small>Streamable HTTP</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <strong>Blender Server</strong>
+          <small>Python · TCP</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <strong>Blender</strong>
+          <small>3D Environment</small>
+        </div>
       </div>
-      <div class="feature">
-        <h3>3D Modeling Automation</h3>
-        Create and modify 3D objects and interact with Blender scenes.
-      </div>
-      <div class="feature">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-label">03 / CAPABILITIES</div>
+    <h2>Built for AI-powered 3D workflows.</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="icon">🤖</div>
+        <h3>AI Tool Integration</h3>
+        <p>Allow compatible AI clients to discover and invoke Blender tools through MCP.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🧊</div>
+        <h3>3D Scene Interaction</h3>
+        <p>Explore workflows for creating objects, modifying scenes, and automating modeling tasks.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🌐</div>
         <h3>Remote Connectivity</h3>
-        Access Blender MCP through an HTTP-based connection.
-      </div>
-      <div class="feature">
+        <p>Expose the development server through HTTPS tunneling for remote testing.</p>
+      </article>
+      <article class="card">
+        <div class="icon">⚡</div>
         <h3>Streamable HTTP</h3>
-        Built around the Model Context Protocol transport.
+        <p>Use the Model Context Protocol Streamable HTTP transport for client-server communication.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="technology">
+  <div class="container">
+    <div class="section-label">04 / TECHNOLOGY</div>
+    <h2>Technology stack</h2>
+    <p class="subtitle">The technologies behind the current development environment.</p>
+    <div class="tech">
+      <span>Blender</span>
+      <span>Python</span>
+      <span>Model Context Protocol</span>
+      <span>Streamable HTTP</span>
+      <span>Uvicorn</span>
+      <span>Ngrok</span>
+      <span>GitHub</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div class="section-label">05 / PROJECT</div>
+      <h2>Exploring the future of AI × 3D.</h2>
+      <p class="subtitle">
+        An independent project focused on MCP interoperability
+        and natural-language interaction with Blender.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Lemondune/blender-mcp-gateway" target="_blank" rel="noopener">Explore Project ↗</a>
+        <a class="btn" href="https://github.com/Lemondune" target="_blank" rel="noopener">Developer Profile ↗</a>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+</main>
 
-    <section>
-      <h2>Technology</h2>
-      <p>
-        Python · Blender · Model Context Protocol ·
-        Streamable HTTP · FastAPI-compatible integrations
-      </p>
-    </section>
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 Blender MCP Gateway</span>
+    <span>Independent Developer Project · AI × 3D</span>
+  </div>
+</footer>
 
-    <section>
-      <h2>Project Vision</h2>
-      <p>
-        Our vision is to make Blender accessible to AI assistants
-        across multiple platforms, enabling natural-language
-        interaction and AI-powered 3D creation workflows.
-      </p>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
-      <p>
-        Independent Developer – Blender MCP Gateway
-      </p>
-      <p>
-        For project information and collaboration,
-        please use the developer's GitHub profile.
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 Blender MCP Gateway · Independent Developer Project
-  </footer>
 </body>
 </html>
-
